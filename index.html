@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Three interactive 3D hero studies for Chameleon Sciences using genuine 20-amino-acid peptide geometry (PDB 1L2Y).">
+  <title>Molecular Surface · Chameleon Sciences Hero Studies</title>
+  <link rel="preload" href="./type.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="deck">
+    <div class="wrap deckrow">
+      <span class="studio">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>
+        </svg>
+        <span>3 Real-Peptide Hero Studies</span>
+      </span>
+      <nav class="choices" aria-label="Choose a hero direction">
+        <a href="#surface" aria-current="page">1 · Molecular Surface</a>
+        <a href="#crystal">2 · Frosted Glass Atoms</a>
+        <a href="#ribbon">3 · Backbone &amp; Sidechains</a>
+      </nav>
+      <button id="share" class="icon" type="button" aria-label="Copy link to this study">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <span>Copy link</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="notice">For research purposes only. Not for human use.</div>
+
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#surface" aria-label="Chameleon Sciences">
+        <img width="350" height="119" src="./brand.webp" alt="Chameleon Sciences">
+      </a>
+      <nav class="mainnav" aria-label="Preview navigation">
+        <button type="button" data-go="catalog">Catalog</button>
+        <button type="button" data-go="lab">Lab reports</button>
+        <button type="button" data-go="about">About the demo</button>
+      </nav>
+      <div class="tools">
+        <button type="button" class="icon" data-go="search" aria-label="Search demo catalog">
+          <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
+        </button>
+        <button type="button" class="icon" data-go="cart" aria-label="View demo cart">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm5 2V6a3 3 0 0 1 6 0v3"/></svg>
+          <b id="count">0</b>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="story" id="story">
+      <section class="hero" id="hero">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="phase-badge" id="phaseBadge">PDB 1L2Y · Native Folded Peptide (20 AA)</div>
+
+        <div class="wrap stage">
+          <div class="copy" id="copy">
+            <div class="eyebrow"><i></i><span id="label">PDB 1L2Y · Solvent-excluded surface</span></div>
+            <h1 id="headline">Research peptides<br>you can <em>verify.</em></h1>
+            <p id="intro"></p>
+            <div class="demotag">Interactive hero design preview · Illustrative molecular visuals &amp; fictional demo catalog</div>
+            <div class="actions">
+              <button type="button" class="major" id="primary">Browse catalog</button>
+              <button type="button" class="minor" id="secondary">See lab reports</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="dock" id="dock" aria-label="Quick access" inert>
+          <button type="button" data-go="catalog">Browse catalog</button>
+          <button type="button" data-go="lab">Lab reports</button>
+        </nav>
+
+        <div class="chapter" id="chapter" inert>
+          <div class="eyebrow"><i></i><span id="secondlabel">Folded conformation</span></div>
+          <h2 id="secondtitle">Find your<br><em>batch report.</em></h2>
+          <p id="secondbody"></p>
+          <div class="batch-row">
+            <label>Sample strength
+              <select id="endmatch" aria-label="Sample strength">
+                <option value="0">5 mg</option>
+                <option value="1">10 mg</option>
+              </select>
+            </label>
+            <span class="batch-pill" id="act2Batch">DEMO-A10</span>
+          </div>
+          <button type="button" id="continue" class="major">Open batch report</button>
+        </div>
+
+        <div class="cue" id="cue"><span class="wheel"></span>Scroll to unfold peptide</div>
+      </section>
+    </div>
+
+    <section class="shelf wrap" id="catalog" tabindex="-1">
+      <div class="shelfhead">
+        <h2>Sample catalog (functionality preserved)</h2>
+        <div class="find">
+          <input type="search" id="search" aria-label="Search sample catalog" placeholder="Search samples or batches">
+          <button type="button" class="minor" data-go="lab">Find a report</button>
+        </div>
+      </div>
+      <p class="example">Demo items, prices, and batch reports are illustrative. Direct add-to-cart, strength selection, and product-linked reports remain intact.</p>
+      <div id="items"></div>
+      <div class="summary">
+        <h2 id="conceptname"></h2>
+        <p id="concept"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Chameleon Sciences &nbsp;/&nbsp; Interactive 3D Peptide Hero Studies</span>
+      <button type="button" data-go="about">About the demo</button>
+    </div>
+  </footer>
+
+  <div class="director">
+    <div class="director-panel" id="dirPanel" hidden>
+      <div class="dir-row">
+        <strong>Preview Controls</strong>
+        <span id="scrubVal">0%</span>
+      </div>
+      <input type="range" id="scrubber" min="0" max="100" value="0" aria-label="Scrub animation progress">
+      <div class="dir-btns">
+        <button type="button" class="dir-btn" id="btnPlay" aria-pressed="false">Auto-Play</button>
+        <button type="button" class="dir-btn" id="btnOrbit" aria-pressed="false">Drag-to-Orbit</button>
+        <button type="button" class="dir-btn" id="btnMotion" aria-pressed="false">Reduced Motion</button>
+      </div>
+    </div>
+    <button type="button" class="director-toggle" id="dirToggle" aria-expanded="false">
+      <span>Controls · Scrub / Play</span>
+    </button>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dt">
+    <div class="dtop">
+      <h2 id="dt"></h2>
+      <button type="button" id="close" class="icon" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div id="contents"></div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
